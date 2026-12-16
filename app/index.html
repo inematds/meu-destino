@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qual será o meu destino? · INEMA.CLUB</title>
+<meta name="description" content="Teste grátis: qual será o seu destino com IA e robôs, e quando o seu emprego já era.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--fundo:#0c0c10;--caixa:#17171e;--linha:#2c2c38;--texto:#f4f4f6;--fraco:#b4b4c0;--am:#FACC15}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.55 Inter,system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2}h1{font-size:30px;margin:18px 0 8px}h2{font-size:23px}h3{font-size:17px;margin:22px 0 6px}
+p{margin:8px 0}.fraco{color:var(--fraco);font-size:15px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:8px}
+button,.botao{font:600 16px Inter,system-ui,sans-serif;background:var(--caixa);color:var(--texto);border:1px solid var(--linha);border-radius:10px;padding:13px 16px;cursor:pointer;text-decoration:none;display:inline-block;min-height:44px}
+button:hover,button:focus-visible,.botao:hover{border-color:var(--am)}
+button.forte{background:var(--am);color:#0c0c10;border-color:var(--am)}
+.lang button{padding:8px 11px}.lang button[aria-pressed=true]{border-color:var(--am);color:var(--am)}
+.caixa{background:var(--caixa);border:1px solid var(--linha);border-radius:14px;padding:18px;margin:14px 0}
+.opcoes{display:grid;gap:10px;margin-top:14px}.opcoes button{text-align:left}
+.barra{height:10px;background:var(--linha);border-radius:6px;overflow:hidden;margin:4px 0 12px}.barra i{display:block;height:100%;background:var(--am)}
+.nota{font:800 52px Sora,sans-serif;color:var(--am)}
+li{margin:8px 0}a{color:var(--am)}.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <nav><button id="casa"></button><div class="lang" role="group" aria-label="idioma"></div></nav>
+  <div id="tela" aria-live="polite"></div>
+</main>
+<script src="textos.js"></script>
+<script src="logica.js"></script>
+<script>
+const { T, DESTINO, EMPREGO } = TEXTOS, L = LOGICA;
+const IDI = ['pt', 'en', 'es'];
+const param = new URLSearchParams(location.search), pedido = param.get('lang') || (param.get('de') || '').replace('/', '');
+let lang = IDI.includes(pedido) ? pedido : 'pt';
+let teste = null, passo = 0, resp = {};
+const el = id => document.getElementById(id);
+const t = () => T[lang], i = () => IDI.indexOf(lang);
+const lista = () => teste === 'destino' ? DESTINO : EMPREGO;
+
+function texto(tag, s, cls) { const e = document.createElement(tag); e.textContent = s; if (cls) e.className = cls; return e; }
+function botao(s, fn, cls) { const b = texto('button', s, cls); b.type = 'button'; b.onclick = fn; return b; }
+function add(pai, ...f) { f.forEach(x => pai.appendChild(x)); return pai; }
+function medidor(rotulo, v) { const d = document.createElement('div'); const barra = document.createElement('div'); barra.className = 'barra'; const i2 = document.createElement('i'); i2.style.width = v + '%'; barra.appendChild(i2); return add(d, texto('p', `${rotulo}: ${v} ${t().nota}`), barra); }
+
+function inicio() {
+  teste = null; passo = 0; resp = {};
+  const tela = el('tela'); tela.replaceChildren(texto('h1', t().titulo), texto('p', t().sub, 'fraco'));
+  for (const [id, nome, desc] of [['destino', t().t1, t().t1d], ['emprego', t().t2, t().t2d]]) {
+    tela.appendChild(add(Object.assign(document.createElement('div'), { className: 'caixa' }), texto('h2', nome), texto('p', desc), botao(t().comecar, () => { teste = id; passo = 0; resp = {}; pergunta(); }, 'forte')));
+  }
+  rodape(tela);
+}
+
+function pergunta() {
+  const q = lista()[passo], tela = el('tela');
+  const caixa = Object.assign(document.createElement('div'), { className: 'caixa' });
+  const op = Object.assign(document.createElement('div'), { className: 'opcoes' });
+  q.op.forEach(([rot, v]) => op.appendChild(botao(rot[i()], () => { resp[q.id] = v; passo++; passo < lista().length ? pergunta() : resultado(); })));
+  add(caixa, texto('p', `${passo + 1} ${t().de} ${lista().length}`, 'fraco'), texto('h2', q.q[i()]), op);
+  tela.replaceChildren(caixa, botao(t().voltar, () => { if (passo === 0) return inicio(); passo--; pergunta(); }));
+  op.querySelector('button').focus();
+}
+
+function resultado() {
+  const tela = el('tela'), caixa = Object.assign(document.createElement('div'), { className: 'caixa' });
+  let resumo;
+  if (teste === 'destino') {
+    const r = L.destino(resp), [nome, desc] = t().perfis[r.perfil];
+    const ol = document.createElement('ol'); t().planos[r.grupo].forEach(p => ol.appendChild(texto('li', p)));
+    add(caixa, texto('p', `${t().grupo}: ${t().grupos[r.grupo]}`, 'fraco'), texto('h2', nome), texto('p', desc), medidor(t().protecao, r.protecao),
+      texto('h3', t().motiva), texto('p', t().motivos[r.motivo]), texto('h3', t().plano), ol);
+    resumo = [`${t().titulo}: ${nome} (${t().protecao}: ${r.protecao} ${t().nota})`, t().grupos[r.grupo], ...t().planos[r.grupo].map((p, k) => `${k + 1}. ${p}`)];
+  } else {
+    const r = L.emprego(resp), [nome, desc] = t().faixas[r.faixa];
+    const nomes = a => a.length ? a.map(k => L.rotulos[k][i()]).join(', ') : t().nada;
+    add(caixa, texto('h2', nome), texto('p', desc), medidor(t().software, r.ia), medidor(t().robo, r.robo),
+      texto('h3', t().pesa), texto('p', nomes(r.pesa)), texto('h3', t().segura), texto('p', nomes(r.segura)));
+    resumo = [`${t().t2} ${nome}`, `${t().software}: ${r.ia}/100`, `${t().robo}: ${r.robo}/100`, `${t().pesa}: ${nomes(r.pesa)}`, `${t().segura}: ${nomes(r.segura)}`];
+  }
+  resumo.push(t().aviso, location.origin + location.pathname + '?lang=' + lang);
+  const acoes = Object.assign(document.createElement('div'), { className: 'acoes' });
+  const copiar = botao(t().copiar, async () => { try { await navigator.clipboard.writeText(resumo.join('\n')); copiar.textContent = t().copiado; } catch { prompt(t().copiar, resumo.join(' | ')); } }, 'forte');
+  const outro = teste === 'destino' ? 'emprego' : 'destino';
+  add(acoes, copiar, botao(outro === 'destino' ? t().t1 : t().t2, () => { teste = outro; passo = 0; resp = {}; pergunta(); }), botao(t().refazer, () => { passo = 0; resp = {}; pergunta(); }));
+  tela.replaceChildren(caixa, texto('p', t().aviso, 'fraco'), acoes);
+  rodape(tela);
+  scrollTo(0, 0);
+}
+
+function rodape(tela) {
+  const p = document.createElement('p'); p.className = 'fraco';
+  const pasta = lang === 'pt' ? '../guia/' : `../guia/${lang}/`;
+  [[t().guia, pasta], [t().fontes, 'https://github.com/inematds/meu-destino/tree/main/pesquisa'], [t().clube, 'https://inema.club']].forEach(([s, h], k) => { if (k) p.append(' · '); const a = texto('a', s); a.href = h; p.appendChild(a); });
+  tela.appendChild(p);
+}
+
+function idioma(l) {
+  lang = l; document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
+  document.title = t().titulo + ' · INEMA.CLUB';
+  el('casa').textContent = t().inicio;
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.textContent.toLowerCase() === l));
+  if (!teste) inicio(); else if (passo < lista().length) pergunta(); else resultado();
+}
+IDI.forEach(l => document.querySelector('.lang').appendChild(botao(l.toUpperCase(), () => idioma(l))));
+el('casa').onclick = inicio;
+idioma(lang);
+</script>
+</body>
+</html>
