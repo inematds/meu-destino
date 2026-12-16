@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { destino, emprego, rotulos } = require('../app/logica.js');
-const { T, DESTINO, EMPREGO } = require('../app/textos.js');
+const { T, DESTINO, EMPREGO, INVERTE } = require('../app/textos.js');
 
 const todas = (lista, f) => Object.fromEntries(lista.map(q => [q.id, f(q)]));
 
@@ -51,4 +51,12 @@ test('destino: o que falta sai das respostas', () => {
 
 test('meio de carreira não vira "pouca experiência"', () => {
   assert.ok(!emprego({ tela: 2, regra: 2, entrada: 1 }).pesa.includes('entrada'));
+});
+
+test('tocar sempre no mesmo lugar não dá o melhor nem o pior resultado', () => {
+  const toca = (lista, pos) => todas(lista, q => { const o = INVERTE.includes(q.id) ? [...q.op].reverse() : q.op; return o[pos === 'u' ? o.length - 1 : pos][1]; });
+  for (const pos of [0, 'u']) {
+    assert.ok(['medio', 'curto'].includes(emprego(toca(EMPREGO, pos)).faixa), 'emprego ' + pos);
+    assert.equal(destino(toca(DESTINO, pos)).perfil, 'travessia', 'destino ' + pos);
+  }
 });

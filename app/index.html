@@ -33,7 +33,7 @@ li{margin:8px 0}a{color:var(--am)}.acoes{display:flex;flex-wrap:wrap;gap:10px;ma
 <script src="textos.js"></script>
 <script src="logica.js"></script>
 <script>
-const { T, DESTINO, EMPREGO } = TEXTOS, L = LOGICA;
+const { T, DESTINO, EMPREGO, INVERTE } = TEXTOS, L = LOGICA;
 const IDI = ['pt', 'en', 'es'];
 const param = new URLSearchParams(location.search), pedido = param.get('lang') || (param.get('de') || '').replace('/', '');
 let lang = IDI.includes(pedido) ? pedido : 'pt';
@@ -60,8 +60,8 @@ function pergunta() {
   const q = lista()[passo], tela = el('tela');
   const caixa = Object.assign(document.createElement('div'), { className: 'caixa' });
   const op = Object.assign(document.createElement('div'), { className: 'opcoes' });
-  // nas perguntas alternadas a ordem é invertida: a posição do botão não entrega o resultado
-  (passo % 2 ? [...q.op].reverse() : q.op).forEach(([rot, v]) => op.appendChild(botao(rot[i()], () => { resp[q.id] = v; passo++; passo < lista().length ? pergunta() : resultado(); })));
+  // algumas perguntas invertem as opções: a posição do botão não entrega o resultado
+  (INVERTE.includes(q.id) ? [...q.op].reverse() : q.op).forEach(([rot, v]) => op.appendChild(botao(rot[i()], () => { resp[q.id] = v; passo++; passo < lista().length ? pergunta() : resultado(); })));
   add(caixa, texto('p', `${passo + 1} ${t().de} ${lista().length}`, 'fraco'), texto('h2', q.q[i()]), op);
   tela.replaceChildren(caixa, botao(t().voltar, () => { if (passo === 0) return inicio(); passo--; pergunta(); }));
   op.querySelector('button').focus();
@@ -82,7 +82,7 @@ function resultado() {
     add(caixa, texto('h2', nome), texto('p', desc), medidor(t().software, r.ia), medidor(t().robo, r.robo),
       texto('h3', t().pesa), texto('p', nomes(r.pesa)), texto('h3', t().segura), texto('p', nomes(r.segura)));
     const ol = document.createElement('ol'); t().passos.forEach(p => ol.appendChild(texto('li', p))); add(caixa, texto('h3', t().proximos), ol);
-    resumo = [`${t().t2} ${nome}`, `${t().software}: ${r.ia}/100`, `${t().robo}: ${r.robo}/100`, `${t().pesa}: ${nomes(r.pesa)}`, `${t().segura}: ${nomes(r.segura)}`];
+    resumo = [`${t().t2} ${nome}`, `${t().software}: ${r.ia}/100`, `${t().robo}: ${r.robo}/100`, `${t().pesa}: ${nomes(r.pesa)}`, `${t().segura}: ${nomes(r.segura)}`, t().proximos + ':', ...t().passos.map((p, k) => `${k + 1}. ${p}`)];
   }
   resumo.push(t().aviso, location.origin + location.pathname + '?lang=' + lang);
   const acoes = Object.assign(document.createElement('div'), { className: 'acoes' });
