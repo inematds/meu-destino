@@ -8,9 +8,9 @@
       aviso: 'Isto é uma estimativa por critérios, não uma previsão. Os pesos e os prazos são escolha deste kit, sem validação científica. Ninguém sabe a data em que um emprego acaba.',
       grupos: { estrutura: 'Quem trabalha na estrutura dos outros', dono: 'Quem toca o próprio negócio', solto: 'Quem trabalha por conta, bico ou freela' },
       perfis: {
-        exposto: ['Na linha de frente', 'O que sustenta a sua renda hoje é fácil de trocar e você ainda não tem plano B. Se nada mudar, a decisão sobre o seu futuro será de outra pessoa.'],
-        travessia: ['Em travessia', 'Você tem um pé em terreno que segura e outro que afunda. Os próximos meses decidem de que lado você fica.'],
-        construtor: ['Construindo o próprio destino', 'Você já tem defesas: usa as ferramentas, tem gente que confia em você e mais de uma porta aberta. O risco agora é relaxar.']
+        exposto: ['Na linha de frente', 'Hoje a sua renda tem pouca proteção. Se nada mudar, a decisão sobre o seu futuro tende a ficar com outra pessoa. Comece pelo que aparece em falta abaixo.'],
+        travessia: ['Em travessia', 'Parte da sua proteção existe e parte falta. Os próximos meses são o tempo de cobrir o que falta.'],
+        construtor: ['Construindo o próprio destino', 'Você já tem várias defesas. Cuide do que ainda aparece em falta e não relaxe nas que já tem.']
       },
       planos: {
         estrutura: ['Liste as tarefas da sua semana e marque o que uma IA já faz.', 'Passe a fazer com IA a tarefa mais repetitiva e mostre o resultado a quem decide.', 'Assuma o que exige responsabilidade: decidir, assinar, cuidar de gente, resolver exceção.', 'Junte seis meses de despesas e comece uma segunda fonte de renda pequena.'],
@@ -19,9 +19,9 @@
       },
       plano: 'Seu plano para os próximos 90 dias', grupo: 'Seu grupo', protecao: 'Sua proteção hoje', nota: 'de 100', motiva: 'Sobre o motivo',
       motivos: { sustento: 'Você trabalha pelo sustento. Isso é legítimo, e quer dizer que trocar de atividade dói menos do que ficar sem renda. Olhe para onde há pagamento, não para o nome do cargo.', realiza: 'Você trabalha por realização. Separe a profissão da tarefa: o que te realiza pode continuar mesmo quando o jeito de fazer mudar.' },
-      faixas: { agora: ['Já está acontecendo', 'Boa parte do que você faz a máquina já alcança. Não espere o aviso: comece a mudar o que você entrega agora.'], curto: ['Janela curta: 2 a 5 anos', 'A pressão já chegou à sua área. Há tempo para mudar de função, não para esperar.'], medio: ['Janela média: 5 a 10 anos', 'Partes do trabalho vão mudar antes do cargo sumir. Use o tempo para subir na parte que decide e responde.'], longo: ['Sem data à vista', 'O que você faz resiste por enquanto, por presença, responsabilidade ou confiança. Reveja em um ano.'] },
+      faixas: { agora: ['Já está acontecendo', 'Boa parte do que você faz a máquina já alcança. Não espere o aviso: comece a mudar o que você entrega agora.'], curto: ['Janela curta: 2 a 5 anos', 'Boa parte do seu trabalho tem o formato que a máquina alcança. Há tempo para mudar o que você entrega, não para esperar.'], medio: ['Janela média: 5 a 10 anos', 'Partes do trabalho vão mudar antes do cargo sumir. Use o tempo para subir na parte que decide e responde.'], longo: ['Sem data à vista', 'O que você faz resiste por enquanto, por presença, responsabilidade ou confiança. Reveja em um ano.'] },
       software: 'Alcance da IA (tarefas de tela)', robo: 'Alcance dos robôs (tarefas físicas)', pesa: 'O que mais pesa contra você', segura: 'O que te segura', nada: 'nada se destacou',
-      fontes: 'De onde vêm os critérios', guia: 'Guia e pesquisa', clube: 'Grátis no inema.club'
+      fontes: 'De onde vêm os critérios', falta: 'O que ainda falta', temos: { folga: 'reserva para seis meses', ia: 'usar IA e conferir', confianca: 'gente que chama por você', portas: 'segunda forma de ganhar', aprende: 'habilidade nova em uso' }, proximos: 'Seus próximos passos', passos: ['Liste as tarefas da sua semana e marque o que a máquina já faz.', 'Escolha uma tarefa sua que exija decidir, cuidar ou responder e ofereça-se para assumir mais dela.', 'Faça o teste "Meu destino" para ver o plano de 90 dias.'], guia: 'Guia e pesquisa', clube: 'Grátis no inema.club'
     },
     en: {
       titulo: 'What will my future be?', sub: 'Two short tests about AI, robots and your livelihood. Nothing leaves your device.',
@@ -30,9 +30,9 @@
       aviso: 'This is an estimate based on criteria, not a forecast. Weights and time windows are this kit’s choice, not scientifically validated. Nobody knows the date a job ends.',
       grupos: { estrutura: 'You work inside someone else’s structure', dono: 'You run your own business', solto: 'You freelance, do gigs or work on your own' },
       perfis: {
-        exposto: ['On the front line', 'What pays your bills today is easy to replace and you have no plan B yet. If nothing changes, someone else will decide your future.'],
-        travessia: ['Crossing over', 'One foot is on solid ground, the other is sinking. The next months decide which side you land on.'],
-        construtor: ['Building your own path', 'You already have defences: you use the tools, people trust you and more than one door is open. The risk now is relaxing.']
+        exposto: ['On the front line', 'Your income has little protection today. If nothing changes, someone else is likely to decide your future. Start with what shows as missing below.'],
+        travessia: ['Crossing over', 'Part of your protection is there and part is missing. The next months are the time to cover the gap.'],
+        construtor: ['Building your own path', 'You already have several defences. Look after what still shows as missing and keep the ones you have.']
       },
       planos: {
         estrutura: ['List the tasks of your week and mark what AI already does.', 'Do your most repetitive task with AI and show the result to whoever decides.', 'Take on what needs accountability: deciding, signing, caring for people, handling exceptions.', 'Save six months of expenses and start a small second source of income.'],
@@ -41,9 +41,9 @@
       },
       plano: 'Your plan for the next 90 days', grupo: 'Your group', protecao: 'Your protection today', nota: 'out of 100', motiva: 'About your motive',
       motivos: { sustento: 'You work to make a living. That is legitimate, and it means switching activity hurts less than losing income. Look at where the pay is, not at the job title.', realiza: 'You work for fulfilment. Separate the profession from the task: what fulfils you can continue even when the way of doing it changes.' },
-      faixas: { agora: ['It is already happening', 'Machines already reach much of what you do. Do not wait for notice: start changing what you deliver now.'], curto: ['Short window: 2 to 5 years', 'Pressure has reached your field. There is time to change roles, not to wait.'], medio: ['Medium window: 5 to 10 years', 'Parts of the work will change before the role disappears. Use the time to move into deciding and answering for results.'], longo: ['No date in sight', 'What you do holds for now, thanks to presence, accountability or trust. Check again in a year.'] },
+      faixas: { agora: ['It is already happening', 'Machines already reach much of what you do. Do not wait for notice: start changing what you deliver now.'], curto: ['Short window: 2 to 5 years', 'Much of your work has the shape machines can reach. There is time to change what you deliver, not to wait.'], medio: ['Medium window: 5 to 10 years', 'Parts of the work will change before the role disappears. Use the time to move into deciding and answering for results.'], longo: ['No date in sight', 'What you do holds for now, thanks to presence, accountability or trust. Check again in a year.'] },
       software: 'AI reach (screen tasks)', robo: 'Robot reach (physical tasks)', pesa: 'What weighs most against you', segura: 'What protects you', nada: 'nothing stood out',
-      fontes: 'Where the criteria come from', guia: 'Guide and research', clube: 'Free at inema.club'
+      fontes: 'Where the criteria come from', falta: 'What is still missing', temos: { folga: 'six months of savings', ia: 'using AI and checking it', confianca: 'people who call for you', portas: 'a second way of earning', aprende: 'a new skill in use' }, proximos: 'Your next steps', passos: ['List the tasks of your week and mark what machines already do.', 'Pick a task of yours that needs deciding, caring or answering for results, and offer to take on more of it.', 'Take the "My path" test to get the 90-day plan.'], guia: 'Guide and research', clube: 'Free at inema.club'
     },
     es: {
       titulo: '¿Cuál será mi destino?', sub: 'Dos tests rápidos sobre IA, robots y tu sustento. Nada sale de tu dispositivo.',
@@ -52,9 +52,9 @@
       aviso: 'Es una estimación por criterios, no una predicción. Los pesos y plazos son elección de este kit, sin validación científica. Nadie sabe la fecha en que termina un empleo.',
       grupos: { estrutura: 'Quienes trabajan en la estructura de otros', dono: 'Quienes tienen su propio negocio', solto: 'Quienes trabajan por cuenta propia o freelance' },
       perfis: {
-        exposto: ['En primera línea', 'Lo que hoy paga tus cuentas es fácil de reemplazar y aún no tienes plan B. Si nada cambia, otra persona decidirá tu futuro.'],
-        travessia: ['En plena travesía', 'Un pie está en suelo firme y el otro se hunde. Los próximos meses deciden de qué lado quedas.'],
-        construtor: ['Construyendo tu destino', 'Ya tienes defensas: usas las herramientas, hay gente que confía en ti y más de una puerta abierta. El riesgo ahora es relajarte.']
+        exposto: ['En primera línea', 'Hoy tu ingreso tiene poca protección. Si nada cambia, es probable que otra persona decida tu futuro. Empieza por lo que aparece como faltante abajo.'],
+        travessia: ['En plena travesía', 'Parte de tu protección existe y parte falta. Los próximos meses son el tiempo para cubrirla.'],
+        construtor: ['Construyendo tu destino', 'Ya tienes varias defensas. Cuida lo que todavía aparece como faltante y no descuides las que tienes.']
       },
       planos: {
         estrutura: ['Anota las tareas de tu semana y marca lo que una IA ya hace.', 'Haz con IA tu tarea más repetitiva y muestra el resultado a quien decide.', 'Asume lo que exige responsabilidad: decidir, firmar, cuidar personas, resolver excepciones.', 'Ahorra seis meses de gastos y empieza una segunda fuente pequeña de ingresos.'],
@@ -63,9 +63,9 @@
       },
       plano: 'Tu plan para los próximos 90 días', grupo: 'Tu grupo', protecao: 'Tu protección hoy', nota: 'de 100', motiva: 'Sobre tu motivo',
       motivos: { sustento: 'Trabajas por el sustento. Es legítimo, y significa que cambiar de actividad duele menos que quedarte sin ingresos. Mira dónde hay pago, no el nombre del puesto.', realiza: 'Trabajas por realización. Separa la profesión de la tarea: lo que te realiza puede seguir aunque cambie la forma de hacerlo.' },
-      faixas: { agora: ['Ya está ocurriendo', 'La máquina ya alcanza buena parte de lo que haces. No esperes el aviso: empieza a cambiar lo que entregas.'], curto: ['Ventana corta: 2 a 5 años', 'La presión ya llegó a tu área. Hay tiempo para cambiar de función, no para esperar.'], medio: ['Ventana media: 5 a 10 años', 'Partes del trabajo cambiarán antes de que desaparezca el puesto. Usa el tiempo para subir a la parte que decide y responde.'], longo: ['Sin fecha a la vista', 'Lo que haces resiste por ahora, por presencia, responsabilidad o confianza. Revísalo en un año.'] },
+      faixas: { agora: ['Ya está ocurriendo', 'La máquina ya alcanza buena parte de lo que haces. No esperes el aviso: empieza a cambiar lo que entregas.'], curto: ['Ventana corta: 2 a 5 años', 'Buena parte de tu trabajo tiene la forma que la máquina alcanza. Hay tiempo para cambiar lo que entregas, no para esperar.'], medio: ['Ventana media: 5 a 10 años', 'Partes del trabajo cambiarán antes de que desaparezca el puesto. Usa el tiempo para subir a la parte que decide y responde.'], longo: ['Sin fecha a la vista', 'Lo que haces resiste por ahora, por presencia, responsabilidad o confianza. Revísalo en un año.'] },
       software: 'Alcance de la IA (tareas de pantalla)', robo: 'Alcance de los robots (tareas físicas)', pesa: 'Lo que más pesa en tu contra', segura: 'Lo que te sostiene', nada: 'nada destacó',
-      fontes: 'De dónde salen los criterios', guia: 'Guía e investigación', clube: 'Gratis en inema.club'
+      fontes: 'De dónde salen los criterios', falta: 'Lo que todavía falta', temos: { folga: 'ahorro para seis meses', ia: 'usar IA y revisarla', confianca: 'gente que te busca a ti', portas: 'segunda forma de ganar', aprende: 'habilidad nueva en uso' }, proximos: 'Tus próximos pasos', passos: ['Anota las tareas de tu semana y marca lo que la máquina ya hace.', 'Elige una tarea tuya que exija decidir, cuidar o responder y ofrécete para asumir más.', 'Haz el test "Mi destino" para ver el plan de 90 días.'], guia: 'Guía e investigación', clube: 'Gratis en inema.club'
     }
   };
 

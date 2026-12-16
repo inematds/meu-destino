@@ -44,3 +44,11 @@ test('todas as combinações extremas dão resultado válido', () => {
     const e = emprego(todas(EMPREGO, f)); assert.ok(T.pt.faixas[e.faixa] && e.indice >= 0 && e.indice <= 100);
   }
 });
+
+test('destino: o que falta sai das respostas', () => {
+  assert.deepEqual(destino({ grupo: 'solto', motivo: 'sustento', folga: 2, ia: 2, confianca: 2, portas: 0, aprende: 2 }).falta, ['portas']);
+});
+
+test('meio de carreira não vira "pouca experiência"', () => {
+  assert.ok(!emprego({ tela: 2, regra: 2, entrada: 1 }).pesa.includes('entrada'));
+});

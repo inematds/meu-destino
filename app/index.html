@@ -60,7 +60,8 @@ function pergunta() {
   const q = lista()[passo], tela = el('tela');
   const caixa = Object.assign(document.createElement('div'), { className: 'caixa' });
   const op = Object.assign(document.createElement('div'), { className: 'opcoes' });
-  q.op.forEach(([rot, v]) => op.appendChild(botao(rot[i()], () => { resp[q.id] = v; passo++; passo < lista().length ? pergunta() : resultado(); })));
+  // nas perguntas alternadas a ordem é invertida: a posição do botão não entrega o resultado
+  (passo % 2 ? [...q.op].reverse() : q.op).forEach(([rot, v]) => op.appendChild(botao(rot[i()], () => { resp[q.id] = v; passo++; passo < lista().length ? pergunta() : resultado(); })));
   add(caixa, texto('p', `${passo + 1} ${t().de} ${lista().length}`, 'fraco'), texto('h2', q.q[i()]), op);
   tela.replaceChildren(caixa, botao(t().voltar, () => { if (passo === 0) return inicio(); passo--; pergunta(); }));
   op.querySelector('button').focus();
@@ -73,13 +74,14 @@ function resultado() {
     const r = L.destino(resp), [nome, desc] = t().perfis[r.perfil];
     const ol = document.createElement('ol'); t().planos[r.grupo].forEach(p => ol.appendChild(texto('li', p)));
     add(caixa, texto('p', `${t().grupo}: ${t().grupos[r.grupo]}`, 'fraco'), texto('h2', nome), texto('p', desc), medidor(t().protecao, r.protecao),
-      texto('h3', t().motiva), texto('p', t().motivos[r.motivo]), texto('h3', t().plano), ol);
+      ...(r.falta.length ? [texto('h3', t().falta), texto('p', r.falta.map(k => t().temos[k]).join(', '))] : []), texto('h3', t().motiva), texto('p', t().motivos[r.motivo]), texto('h3', t().plano), ol);
     resumo = [`${t().titulo}: ${nome} (${t().protecao}: ${r.protecao} ${t().nota})`, t().grupos[r.grupo], ...t().planos[r.grupo].map((p, k) => `${k + 1}. ${p}`)];
   } else {
     const r = L.emprego(resp), [nome, desc] = t().faixas[r.faixa];
     const nomes = a => a.length ? a.map(k => L.rotulos[k][i()]).join(', ') : t().nada;
     add(caixa, texto('h2', nome), texto('p', desc), medidor(t().software, r.ia), medidor(t().robo, r.robo),
       texto('h3', t().pesa), texto('p', nomes(r.pesa)), texto('h3', t().segura), texto('p', nomes(r.segura)));
+    const ol = document.createElement('ol'); t().passos.forEach(p => ol.appendChild(texto('li', p))); add(caixa, texto('h3', t().proximos), ol);
     resumo = [`${t().t2} ${nome}`, `${t().software}: ${r.ia}/100`, `${t().robo}: ${r.robo}/100`, `${t().pesa}: ${nomes(r.pesa)}`, `${t().segura}: ${nomes(r.segura)}`];
   }
   resumo.push(t().aviso, location.origin + location.pathname + '?lang=' + lang);

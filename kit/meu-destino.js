@@ -17,7 +17,8 @@ function mostrar(teste, resp) {
     const r = L.emprego(resp);
     const nomes = a => a.map(k => L.rotulos[k][0]).join(', ') || t.nada;
     console.log(`\n${t.faixas[r.faixa][0]}\n${t.faixas[r.faixa][1]}\n${t.software}: ${r.ia}/100\n${t.robo}: ${r.robo}/100`);
-    console.log(`${t.pesa}: ${nomes(r.pesa)}\n${t.segura}: ${nomes(r.segura)}`);
+    console.log(`${t.pesa}: ${nomes(r.pesa)}\n${t.segura}: ${nomes(r.segura)}\n\n${t.proximos}:`);
+    t.passos.forEach((p, i) => console.log(`${i + 1}. ${p}`));
   }
   console.log(`\n${t.aviso}`);
 }

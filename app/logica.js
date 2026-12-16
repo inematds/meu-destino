@@ -7,7 +7,8 @@
     const chaves = ['folga', 'ia', 'confianca', 'portas', 'aprende'];
     const protecao = Math.round(chaves.reduce((s, k) => s + n(r, k), 0) / (chaves.length * 2) * 100);
     const perfil = protecao < 35 ? 'exposto' : protecao < 70 ? 'travessia' : 'construtor';
-    return { grupo: r.grupo, motivo: r.motivo, protecao, perfil };
+    const falta = chaves.filter(k => n(r, k) < 2);
+    return { grupo: r.grupo, motivo: r.motivo, protecao, perfil, falta };
   }
 
   function emprego(r) {
@@ -23,7 +24,7 @@
     let faixa = indice >= 75 ? 'agora' : indice >= 55 ? 'curto' : indice >= 32 ? 'medio' : 'longo';
     // "Já está acontecendo" só se a pessoa viu acontecer (máquina na área ou vagas caindo).
     if (faixa === 'agora' && n(r, 'ja') === 0 && n(r, 'vagas') === 0) faixa = 'curto';
-    const pesa = Object.entries({ tela: ia / 4, fisico: robo / 4, ...pressao }).filter(([, v]) => v >= 6).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 3);
+    const pesa = Object.entries({ tela: ia / 4, fisico: robo / 4, ...pressao }).filter(([k, v]) => v >= (k === 'entrada' ? 12 : 6)).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 3);
     const segura = Object.entries({ ...freio, imprevisto: imprevisto * 14 }).filter(([, v]) => v >= 7).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 3);
     return { ia, robo, indice, faixa, pesa, segura };
   }

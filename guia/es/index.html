@@ -279,6 +279,7 @@
   .q-img img{display:block;width:100%;height:100%;object-fit:cover}
   .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
 
+#video:not(:has(a,iframe,img)){display:none}
 .md-t,.md-b{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;opacity:.3;transition:opacity .35s,border-color .35s}
 .md-t b,.md-b b{font:800 .95rem Sora,sans-serif;color:var(--amb-t);white-space:nowrap}
 .md-t.on,.md-b.on{opacity:1}
@@ -305,24 +306,24 @@
 <header class="hero" id="top"><div class="wrap">
 <div class="h-top">
 <h1>
-<span class="marcao"><span class="nm">Meu Destino</span> <span class="esp">Test y kit para la era de la IA y los robots</span></span><span class="vh">: </span>
-<span class="manchete"><span class="l">¿Se acabó tu empleo?</span> <span class="l">Haz el test ahora.</span> <span class="l">Elige tu destino.</span></span>
+<span class="marcao"><span class="nm">Meu Destino</span> <span class="esp">Prueba y kit para la era de la IA y los robots</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">¿Se acabó tu empleo?</span> <span class="l">Haz la prueba ahora.</span> <span class="l">Elige tu destino.</span></span>
 </h1>
-<p class="lead">La IA ya forma parte del trabajo frente a una pantalla y los robots empiezan a hacer tareas manuales. En pocos minutos verás qué parte de tu trabajo puede hacer una máquina, qué te protege y qué hacer en los próximos 90 días.</p>
+<p class="lead">La IA ya forma parte del trabajo frente a una pantalla, y los robots empiezan a hacer tareas físicas. En pocos minutos sabrás qué parte de tu trabajo puede hacer una máquina, qué te protege y qué hacer en los próximos 90 días.</p>
 </div>
-<figure class="f2"><img alt="Banner de Meu Destino: ¿se acabó tu empleo? Haz el test" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<figure class="f2"><img alt="Banner de Meu Destino: ¿se acabó tu empleo? Haz la prueba" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
 <div class="h-bot">
 <div class="cta">
-<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
-<a class="btn ghost" href="https://inematds.github.io/meu-destino/app/?de=es/">Hacer el test ahora</a>
+<a class="btn" href="https://inematds.github.io/meu-destino/app/?de=es/">Hacer la prueba ahora</a>
+<a class="btn ghost" href="#comecar">Pedirle el plan a mi IA</a>
 </div>
 <ul class="fatos">
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis, sin registrarte y sin programar.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Funciona en el celular. Tus respuestas se quedan en el dispositivo.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Funciona en el celular. Las respuestas se quedan en tu dispositivo.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Investigación con fuentes, concluida el 16 de diciembre de 2026.</span></li>
 </ul>
 </div>
-<figure class="f1"><img alt="Personas donde el camino se divide y un robot que entra en una oficina" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+<figure class="f1"><img alt="Personas donde el camino se divide y un robot que entra a una oficina" height="733" src="../assets/hero.jpg" width="1100"/></figure>
 </div></header>
 
 <main>
@@ -340,6 +341,8 @@
 <p class="sub">Hasta ahora, los datos no muestran un colapso. La señal más clara está en la contratación. Las empresas contratan a menos personas que recién empiezan en puestos expuestos a la IA. Los economistas ven panoramas muy distintos para los próximos años. Lo que ya se ve es que el riesgo no afecta a todos por igual. Algunas personas pierden su empleo mientras el promedio parece normal.</p>
 <p class="analogia"><b>Como en el día a día:</b> el pronóstico del tiempo cubre toda la ciudad, pero el agua entra primero en la casa que está más abajo. La prueba te ayuda a ver a qué altura está la tuya.</p>
 </div></div></section>
+
+
 
 <section id="quem"><div class="wrap">
 <p class="kicker">Para quién</p>
@@ -359,6 +362,8 @@
 <p class="usa">Usa: las dos pruebas</p></article>
 </div>
 </div></section>
+
+
 
 <section id="passos"><div class="wrap">
 <figure class="largo topo-sec"><img alt="Meu Destino: sueldo, negocio propio, trabajo freelance, IA, robots y plan de 90 días" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
@@ -385,52 +390,54 @@
 </div>
 </div></section>
 
+
+
 <section id="jeitos"><div class="wrap">
 <p class="kicker">Los 3 grupos</p>
-<h2>Sueldo, negocio o trabajos ocasionales: cada uno enfrenta presiones distintas</h2>
-<p class="sub">Cada cuadro muestra un ejemplo. Las cifras de la aplicación y de los trabajadores independientes salen de las fuentes citadas al final.</p>
+<h2>Sueldo, negocio o trabajos sueltos: cada uno enfrenta presiones distintas</h2>
+<p class="sub">Cada cuadro muestra un ejemplo. Las cifras de la app y de los freelancers vienen de las fuentes citadas al final.</p>
 <div class="jeitos-l">
 <article class="jeito-l">
-<div class="scan" data-cena="4"><div class="ctl"><span>Una semana de trabajo</span><button data-btn="" type="button">Pausar</button></div><div class="lbl">tareas</div><div class="md-t" data-at="1"><span>Llenar una hoja de cálculo</span><b>lo hace la IA</b></div><div class="md-t" data-at="2"><span>Responder una pregunta frecuente</span><b>lo hace la IA</b></div><div class="md-t" data-at="3"><span>Resolver un caso fuera de lo habitual</span><b>te toca</b></div><div class="md-t" data-at="4"><span>Firmar y responder por el resultado</span><b>te toca</b></div></div>
+<div class="scan" data-cena="4"><div class="ctl"><span>Una semana de trabajo</span><button data-btn="" type="button">Pausar</button></div><div class="lbl">tareas</div><div class="md-t" data-at="1"><span>Llenar una hoja de cálculo</span><b>lo hace la IA</b></div><div class="md-t" data-at="2"><span>Responder una pregunta repetida</span><b>lo hace la IA</b></div><div class="md-t" data-at="3"><span>Resolver un caso fuera de lo habitual</span><b>te toca</b></div><div class="md-t" data-at="4"><span>Firmar y responder por el resultado</span><b>te toca</b></div></div>
 <div class="jl-txt">
 <p class="num">Grupo 1</p>
 <h3>Quienes viven de un sueldo</h3>
-<p class="bom">Te protegen las tareas en las que debes decidir y responder por el resultado.</p>
-<p>En EE. UU., el empleo de las personas de 22 a 25 años en ocupaciones muy expuestas a la IA está un 19% por debajo de lo que estaría si hubiera seguido la misma tendencia que en las menos expuestas. Entre quienes tienen experiencia, no se ve la misma diferencia. En el sector público, la estabilidad protege a quien ya tiene el puesto. Las tareas y las vacantes futuras pueden cambiar.</p>
-<p class="analogia">Como en el día a día: la calculadora no dejó sin trabajo a quienes sabían hacer cuentas. Dejó sin trabajo a quienes solo sumaban.</p>
-<ul class="chips"><li>cuesta más conseguir el primer puesto</li><li>puesto alto: es menos probable perderlo y cuesta más volver a empezar</li><li>concurso público: protege a quien ya consiguió el puesto</li></ul>
+<p class="bom">Lo que te protege son las tareas que requieren tomar decisiones y responder por ellas.</p>
+<p>En EE. UU., el empleo de las personas de 22 a 25 años en ocupaciones muy expuestas está 19% por debajo de lo que estaría si hubiera seguido la misma tendencia que en las menos expuestas. Entre las personas con más experiencia, esa brecha no aparece. En el sector público, la estabilidad laboral protege a quien ya tiene el puesto. Las tareas y las vacantes futuras pueden cambiar.</p>
+<p class="analogia">Como en el día a día: con la calculadora, quienes sabían hacer cuentas siguieron teniendo trabajo. Quienes solo hacían sumas lo perdieron.</p>
+<ul class="chips"><li>cuesta conseguir el primer empleo</li><li>puesto alto: es más estable, pero volver a empezar cuesta más</li><li>concurso público: protege a quien ya consiguió el puesto</li></ul>
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan" data-cena="4"><div class="ctl"><span>Una venta de R$ 100 en la aplicación</span><button data-btn="" type="button">Pausar</button></div><div class="lbl">lo que queda cuando iFood hace la entrega</div><div class="md-t" data-at="1"><span>El cliente paga</span><b>R$ 100,00</b></div><div class="md-t" data-at="2"><span>Comisión del 23%</span><b>− R$ 23,00</b></div><div class="md-t" data-at="3"><span>Pago en la aplicación, 3,2%</span><b>− R$ 3,20</b></div><div class="md-t" data-at="4"><span>Queda antes de descontar los costos</span><b>R$ 73,80</b></div></div>
+<div class="scan" data-cena="4"><div class="ctl"><span>Una venta de R$ 100 en la app</span><button data-btn="" type="button">Pausar</button></div><div class="lbl">lo que te queda si iFood hace la entrega</div><div class="md-t" data-at="1"><span>El cliente paga</span><b>R$ 100,00</b></div><div class="md-t" data-at="2"><span>Comisión del 23%</span><b>− R$ 23,00</b></div><div class="md-t" data-at="3"><span>Pago en la app, 3,2%</span><b>− R$ 3,20</b></div><div class="md-t" data-at="4"><span>Lo que queda antes de descontar los costos</span><b>R$ 73,80</b></div></div>
 <div class="jl-txt">
 <p class="num">Grupo 2</p>
 <h3>Quienes tienen un negocio</h3>
-<p class="bom">¿El cliente es tuyo o de la plataforma?</p>
-<p>Si compites en precio con quien vende a gran escala, pierdes. Un negocio pequeño gana clientes con el trato directo, la confianza y la presencia en el barrio. La IA ayuda con una tarea a la vez y no rescata un negocio que va mal. En un experimento en Kenia, a quienes ya les iba bien quizá les fue mejor. A quienes les iba mal, les fue peor.</p>
-<p class="analogia">Como en el día a día: la panadería del barrio no le gana al supermercado por el precio del pan. Gana porque sabe tu nombre y te da el pan recién salido del horno.</p>
-<ul class="chips"><li>canal de venta propio</li><li>hacer cuentas por canal de venta</li><li>medir antes y después</li></ul>
+<p class="bom">¿Tu cliente es tuyo o de la plataforma?</p>
+<p>Si compites por precio con quien vende en grandes volúmenes, sales perdiendo. Un negocio pequeño gana terreno con el trato directo, la confianza, la ubicación y la presencia en el barrio. La IA ayuda con una tarea a la vez. Si el negocio va mal, la IA por sí sola no lo salva. En un experimento en Kenia, a quienes ya les iba bien quizá les fue mejor y a quienes les iba mal les fue peor.</p>
+<p class="analogia">Como en el día a día: la panadería del barrio no le gana al supermercado con el precio del pan. Le gana porque te conoce por tu nombre y te ofrece pan recién horneado.</p>
+<ul class="chips"><li>canal propio</li><li>hacer cuentas por canal de venta</li><li>medir antes y después</li></ul>
 </div>
 </article>
 <article class="jeito-l">
-<div class="scan" data-cena="3"><div class="ctl"><span>Encargos a trabajadores independientes tras la llegada de ChatGPT</span><button data-btn="" type="button">Pausar</button></div><div class="lbl">en comparación con los trabajos manuales</div><div class="md-b" data-at="1"><span>Redacción y programación</span><i style="--w:100%"></i><b>−21%</b></div><div class="md-b" data-at="2"><span>Creación de imágenes</span><i style="--w:81%"></i><b>−17%</b></div><div class="md-t" data-at="3"><span>Trabajo presencial</span><b>es otra historia</b></div></div>
+<div class="scan" data-cena="3"><div class="ctl"><span>Encargos a freelancers tras la llegada de ChatGPT</span><button data-btn="" type="button">Pausar</button></div><div class="lbl">en comparación con los trabajos manuales</div><div class="md-b" data-at="1"><span>Redacción y programación</span><i style="--w:100%"></i><b>−21%</b></div><div class="md-b" data-at="2"><span>Creación de imágenes</span><i style="--w:81%"></i><b>−17%</b></div><div class="md-t" data-at="3"><span>Trabajo presencial</span><b>es otra historia</b></div></div>
 <div class="jl-txt">
 <p class="num">Grupo 3</p>
-<h3>Quienes viven del trabajo independiente u ocasional</h3>
-<p class="bom">Los encargos digitales sencillos son los más afectados.</p>
-<p>En Brasil, 26,1 millones de personas trabajan por cuenta propia. De quienes trabajan mediante aplicaciones, solo el 34% aporta a la seguridad social. En el país todavía no hay taxis autónomos que lleven pasajeros. Lo que se observa hoy es que quienes manejan o hacen repartos ganan menos por hora.</p>
-<p class="analogia">Como en el día a día: quien vende pescado limpio compite con la máquina. Quien cocina en casa del cliente ofrece un servicio distinto.</p>
-<ul class="chips"><li>pasar de entregar encargos a resolver problemas</li><li>aportar a la seguridad social antes de necesitarla</li><li>servicio presencial</li></ul>
+<h3>Quienes viven de trabajos freelance o sueltos</h3>
+<p class="bom">Los trabajos digitales sencillos son los más afectados.</p>
+<p>En Brasil, 26,1 millones de personas trabajan por cuenta propia. Entre quienes trabajan con apps, solo el 34% aporta al sistema de pensiones. En Brasil aún no circulan robotaxis con pasajeros, un dato relevante para conductores y repartidores. Al promediar todas las apps, se gana menos por hora que al trabajar por fuera, aunque depende del tipo de trabajo.</p>
+<p class="analogia">Como en el día a día: puedes comprar comida congelada en cualquier tienda. Para cocinar en tu casa, eliges a alguien por su nombre.</p>
+<ul class="chips"><li>pasar de hacer entregas a resolver problemas</li><li>aportar antes de necesitarlo</li><li>servicio presencial</li></ul>
 </div>
 </article>
 </div>
 <div class="tabela-wrap">
 <table class="tabela">
-<thead><tr><th></th><th>Sueldo</th><th>Negocio</th><th>Trabajo independiente u ocasional</th></tr></thead>
+<thead><tr><th></th><th>Sueldo</th><th>Negocio</th><th>Trabajos freelance y sueltos</th></tr></thead>
 <tbody>
-<tr><th>Qué se complica primero</th><td>conseguir el primer puesto y conservar las tareas de rutina</td><td>el margen de ganancia y la dependencia de la plataforma</td><td>lo que puedes cobrar por un encargo sencillo</td></tr>
-<tr><th>Qué te protege</th><td>decidir, firmar y cuidar a otras personas</td><td>el trato directo con el cliente y la confianza</td><td>la presencia en persona y una especialidad que puedes demostrar</td></tr>
-<tr><th>Primer paso</th><td>hacer una lista de las tareas de la semana</td><td>ver cuánto dependes de un solo canal de venta</td><td>calcular cuánto ganas por hora después de descontar los costos</td></tr>
+<tr><th>Dónde se siente primero la presión</th><td>puestos de entrada y tareas de rutina</td><td>margen de ganancia y dependencia de la plataforma</td><td>precio de los trabajos digitales sencillos</td></tr>
+<tr><th>Lo que te protege</th><td>decidir, firmar y cuidar a las personas</td><td>trato directo con el cliente y confianza</td><td>trabajar en persona y demostrar lo que sabes hacer</td></tr>
+<tr><th>Primer paso</th><td>hacer una lista de las tareas de la semana</td><td>ver cuánto dependes de un canal</td><td>calcular cuánto ganas por hora después de descontar los costos</td></tr>
 </tbody>
 </table>
 </div>
@@ -471,21 +478,23 @@
 </div>
 </div></section>
 
+
+
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de empezar</p>
-<h2>Lo que necesitas y lo que el test no promete</h2>
+<h2>Qué necesitas y qué no promete la prueba</h2>
 <div class="duas">
 <div class="bloco"><h3>Necesitas</h3>
 <ul class="lista sim">
-<li><div><strong>Un celular o una computadora con navegador.</strong><span>Con eso basta para hacer los dos tests.</span></div></li>
-<li><div><strong>Responder con honestidad.</strong><span>El test solo sabe lo que le cuentas.</span></div></li>
-<li><div><strong>Claude Code o Codex, solo si quieres que también te ayuden a completar el plan.</strong><span>Son asistentes de IA que se pagan por separado. Leen el kit y conversan contigo.</span></div></li>
+<li><div><strong>Un celular o una computadora con navegador.</strong><span>Eso basta para las dos pruebas.</span></div></li>
+<li><div><strong>Responder con honestidad.</strong><span>La prueba solo sabe lo que le cuentas.</span></div></li>
+<li><div><strong>Claude Code o Codex, solo si también quieres que te completen el plan.</strong><span>Son asistentes de IA que se pagan por separado. La prueba ya te muestra el plan en pantalla sin usarlos.</span></div></li>
 </ul></div>
-<div class="bloco"><h3>El test no promete</h3>
+<div class="bloco"><h3>La prueba no promete</h3>
 <ul class="lista">
-<li><div><strong>Decirte cuándo terminará tu empleo.</strong><span>Los plazos y los pesos que usa el kit no tienen validación científica.</span></div></li>
-<li><div><strong>Decirte si te van a despedir o si tu empleo está a salvo.</strong><span>La exposición no significa que te vayan a despedir.</span></div></li>
-<li><div><strong>Darte asesoría financiera, legal o profesional.</strong><span>Antes de dejar un empleo, habla con alguien que conozca tu situación.</span></div></li>
+<li><div><strong>Decirte cuándo terminará tu empleo.</strong><span>El kit define los plazos y los pesos. Estos valores no tienen validación científica.</span></div></li>
+<li><div><strong>Decirte si te van a despedir o si tu empleo está a salvo.</strong><span>Estar expuesto no significa que te vayan a despedir.</span></div></li>
+<li><div><strong>Darte consejos financieros, legales o profesionales.</strong><span>Antes de renunciar a un empleo, habla con alguien que conozca tu situación.</span></div></li>
 </ul></div>
 </div>
 </div></section>
@@ -514,9 +523,13 @@
 </div>
 </div></div></section>
 
+
+
 <section id="video"><div class="wrap">
 <p class="kicker">Videos</p>
 <h2>Mira el proyecto en video</h2>
+
+
 
 <!-- VIDEOS:INICIO -->
 
@@ -538,16 +551,18 @@
 <p class="sub" style="font-size:.93rem">Encuentra los enlaces a todas las fuentes en la <a href="https://github.com/inematds/meu-destino/blob/main/pesquisa/PESQUISA.md" target="_blank" rel="noopener">investigación del kit</a> (en portugués).</p>
 </div></section>
 
+
+
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Preguntas</p>
 <h2>Antes de hacer el test</h2>
 <div class="faq">
 <details><summary>¿Necesito saber programar?</summary><p>No. Solo toca las respuestas.</p></details>
-<details><summary>¿Cuesta algo?</summary><p>Los tests y la investigación son gratis. Si usas la IA, lo haces con tu propia suscripción.</p></details>
-<details><summary>¿A dónde van mis respuestas?</summary><p>A ninguna parte. El cálculo se hace en tu dispositivo y no se envía nada.</p></details>
-<details><summary>Me salió «ya está pasando». ¿Y ahora?</summary><p>No hay razón para renunciar. Empieza por el primer punto del plan. Fíjate en qué tareas puedes asumir que impliquen tomar decisiones, cuidar a alguien o responder por algo.</p></details>
-<details><summary>Tengo un puesto fijo en el sector público. ¿Necesito hacer el test?</summary><p>La estabilidad protege tu puesto. Las tareas pueden cambiar. Vale la pena ver qué partes de tu rutina ya hace la máquina.</p></details>
-<details><summary>No tengo estudios. ¿Me sirve?</summary><p>Sí. Las preguntas son sobre el día a día. El plan empieza por ahorrar para emergencias, prepararte para la jubilación y ofrecer un servicio cuyo valor puedas demostrar con resultados.</p></details>
+<details><summary>¿Tiene algún costo?</summary><p>Los tests y la investigación son gratis. Si usas IA, lo haces con tu propia suscripción.</p></details>
+<details><summary>¿A dónde van mis respuestas?</summary><p>A ningún lado. El resultado se calcula en tu dispositivo y no se envía nada.</p></details>
+<details><summary>Me salió «ya está pasando». ¿Y ahora?</summary><p>No tienes por qué renunciar. En la pantalla del resultado verás qué puedes hacer. Empieza por anotar tus tareas de la semana. Fíjate en cuáles tienes que tomar decisiones, cuidar o responder.</p></details>
+<details><summary>Tengo un puesto fijo en el sector público. ¿Necesito hacer el test?</summary><p>La estabilidad protege tu empleo. Aun así, vale la pena ver qué tareas de tu rutina ya puede hacer una máquina.</p></details>
+<details><summary>No tengo estudios. ¿Me sirve?</summary><p>Sí. Las preguntas son sobre el día a día y cada plan parte de lo que ya haces. El plan para quienes trabajan por su cuenta o hacen trabajos ocasionales incluye la seguridad social y los servicios presenciales.</p></details>
 </div>
 </div></div></section>
 

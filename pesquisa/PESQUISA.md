@@ -72,8 +72,9 @@ a previdência.
 
 - **Medido:** depois do ChatGPT, pedidos freelance de redação e código caíram 21% em relação a trabalhos manuais,
   e os de imagem, 17% ([Demirci e outros](https://doi.org/10.1287/mnsc.2024.05420), plataforma global, curto prazo).
-- **Motorista e entregador:** não há robotáxi com passageiros no Brasil. O problema medido hoje é a hora render 12%
-  menos, com jornada maior.
+- **Motorista e entregador:** não há robotáxi com passageiros no Brasil. Na média de todos os aplicativos, a hora rende 12% menos
+  que a de quem não usa plataforma, com jornada maior. Isso não vale para todos: no mesmo estudo do IBGE, o
+  motociclista de aplicativo ganha mais por hora que o motociclista sem aplicativo.
 - **Requalificação:** curso genérico em massa rende pouco ([Carranza e McKenzie](https://docs.iza.org/dp16537.pdf)). Funciona melhor o treino ligado a quem
   contrata e o pacote com prática e acompanhamento ([revisão J-PAL](https://www.povertyactionlab.org/sites/default/files/publication/Evidence-Review_Sectoral-Employment_2222022_0.pdf)).
 
