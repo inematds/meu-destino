@@ -12,6 +12,7 @@ It includes two browser-based assessments. One estimates how much of your work m
 - **Assessment:** https://inematds.github.io/meu-destino/app/?lang=en
 - **Guide:** https://inematds.github.io/meu-destino/guia/en/
 - **Research:** [pesquisa/PESQUISA.md](pesquisa/PESQUISA.md) · criteria in [pesquisa/CRITERIOS.md](pesquisa/CRITERIOS.md)
+- **🎬 Video:** [Stop doing work AI already does: the answer key test (3 min)](https://www.youtube.com/watch?v=1FGZLwNDAOE) (in Portuguese)
 
 To get help from your AI assistant, paste the text from [kit/PEDIDO-PARA-SUA-IA.md](kit/PEDIDO-PARA-SUA-IA.md).
 

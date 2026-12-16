@@ -14,6 +14,7 @@ estimativa, não uma previsão. Para usar, basta um celular.
 - **Teste:** https://inematds.github.io/meu-destino/app/
 - **Guia:** https://inematds.github.io/meu-destino/guia/
 - **Pesquisa:** [pesquisa/PESQUISA.md](pesquisa/PESQUISA.md) · critérios em [pesquisa/CRITERIOS.md](pesquisa/CRITERIOS.md)
+- **🎬 Vídeo:** [Pare de fazer o trabalho que a IA já faz: o teste do gabarito (3 min)](https://www.youtube.com/watch?v=1FGZLwNDAOE)
 
 Para pedir ajuda à sua IA, cole o texto de [kit/PEDIDO-PARA-SUA-IA.md](kit/PEDIDO-PARA-SUA-IA.md).
 

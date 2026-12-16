@@ -14,6 +14,7 @@ asalariadas, emprendedoras y trabajadoras independientes. La prueba ofrece una e
 - **Prueba:** https://inematds.github.io/meu-destino/app/?lang=es
 - **Guía:** https://inematds.github.io/meu-destino/guia/es/
 - **Investigación:** [pesquisa/PESQUISA.md](pesquisa/PESQUISA.md) · criterios en [pesquisa/CRITERIOS.md](pesquisa/CRITERIOS.md)
+- **🎬 Video:** [Deja de hacer el trabajo que la IA ya hace: la prueba de la hoja de respuestas (3 min)](https://www.youtube.com/watch?v=1FGZLwNDAOE) (en portugués)
 
 Para pedirle ayuda a tu IA, pega el texto de [kit/PEDIDO-PARA-SUA-IA.md](kit/PEDIDO-PARA-SUA-IA.md).
 
