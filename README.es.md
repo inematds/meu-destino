@@ -1,6 +1,6 @@
 # Meu Destino — ¿tu empleo tiene los días contados?
 
-[![Cuál será tu destino](guia/assets/banner-es.jpg)](https://inematds.github.io/meu-destino/guia/)
+[![Cuál será tu destino](guia/assets/banner-es.jpg)](https://inematds.github.io/meu-destino/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
